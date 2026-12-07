@@ -1,10 +1,7 @@
 torch
 torchvision
 numpy
-os
-sys
 angr
-glob
 matplotlib
 seaborn
 torch_geometric
