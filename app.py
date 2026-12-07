@@ -140,5 +140,5 @@ if uploaded_file is not None:
     data, nodes, edges = convert_file(uploaded_file)
     results = test_data_model(data)
     st.write("The file is: ", results)
-    st.write("Nodes: ", nodes)
-    st.write("Edges: ", edges)
+    st.write("Nodes: ", len(nodes))
+    st.write("Edges: ", len(edges))
