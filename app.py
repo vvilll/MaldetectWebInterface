@@ -116,7 +116,7 @@ def convert_file(user_file):
     else:
         edge_index = torch.empty((2, 0), dtype=torch.long)
 
-    return Data(x=x, edge_index=edge_index)
+    return Data(x=x, edge_index=edge_index), nodes, edges
 
 #run the converted user uploaded file through the trained GAT
 def test_data_model(graph_data):
@@ -133,9 +133,12 @@ def test_data_model(graph_data):
     return labels[all_preds[0]]
 
 
-st.header("Malware Analyzer")
+st.header("MalDetect")
+st.text("Analyze a Windows PE using Maldetect, a graph attection network malware analyzer.")
 uploaded_file = st.file_uploader("Choose a file")
 if uploaded_file is not None:
-    data = convert_file(uploaded_file)
+    data, nodes, edges = convert_file(uploaded_file)
     results = test_data_model(data)
-    st.text(results)
+    st.text("The file is: ", results)
+    st.text("Nodes: ", nodes)
+    st.text("Edges: ", edges)
