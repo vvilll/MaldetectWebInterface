@@ -1,5 +1,5 @@
 import streamlit as st
 
 st.header("MalDetect")
-pg = st.navigation([st.Page("Research Results.py"), st.Page("Malware Analyzer.py")])
+pg = st.navigation([st.Page("ResearchResults.py"), st.Page("MalwareAnalyzer.py")])
 pg.run()
